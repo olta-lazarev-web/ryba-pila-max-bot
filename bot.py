@@ -1,6 +1,8 @@
 import os
 import json
 import urllib.request
+import ssl
+import certifi
 import urllib.error
 
 TOKEN = os.environ.get("MAX_BOT_TOKEN")
@@ -17,7 +19,11 @@ request = urllib.request.Request(
 )
 
 try:
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with urllib.request.urlopen(
+    request,
+    timeout=30,
+    context=ssl.create_default_context(cafile=certifi.where())
+) as response:
         data = json.loads(response.read().decode("utf-8"))
 
     updates = data.get("updates", [])
