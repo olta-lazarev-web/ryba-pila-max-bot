@@ -26,9 +26,7 @@ try:
         print("Новых событий нет. Напишите любое сообщение в группу MAX и повторите запуск.")
     else:
         for update in updates:
-            print("Тип события:", update.get("update_type"))
-            print("ID чата:", update.get("chat_id"))
-            print("---")
+            print(json.dumps(update, ensure_ascii=False, indent=2))
 
 except urllib.error.HTTPError as error:
     print("Ошибка MAX API:", error.code)
