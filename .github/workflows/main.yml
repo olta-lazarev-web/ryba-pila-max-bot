@@ -18,9 +18,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+  run: |
+    python -m pip install --upgrade pip certifi requests
+    pip install -r requirements.txt
+    python -c "import certifi; print(certifi.where())"
 
       - name: Run MAX bot
         env:
